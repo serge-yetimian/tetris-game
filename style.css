@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0d0d1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: 32px;
+  font-family: monospace;
+  color: white;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #4CC8FF;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+
+/* --- PANELS --- */
+#left-panel, #right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 130px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: #556;
+  letter-spacing: 0.12em;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+#next-canvas {
+  display: block;
+  margin-top: 6px;
+  background: #0d0d1a;
+  border-radius: 4px;
+}
+
+/* --- CANVAS WRAP --- */
+#canvas-wrap {
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  border: 2px solid #2a2a4a;
+  border-radius: 4px;
+  background: #0d0d1a;
+  /* prevent long-press callout on mobile */
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* --- BUTTONS --- */
+#buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 0;
+  font-family: monospace;
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  border: 2px solid #4CC8FF;
+  background: transparent;
+  color: #4CC8FF;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+  width: 100%;
+  /* prevent double-tap zoom on mobile */
+  touch-action: manipulation;
+}
+
+button:hover:not(:disabled) {
+  background: #4CC8FF;
+  color: #0d0d1a;
+}
+
+button:active:not(:disabled) {
+  background: #4CC8FF;
+  color: #0d0d1a;
+}
+
+button:disabled {
+  border-color: #2a2a4a;
+  color: #334;
+  cursor: default;
+}
+
+/* --- CONTROLS HINT --- */
+#controls-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+#controls-hint p {
+  font-size: 0.8rem;
+  color: #556;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  color: #4CC8FF;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* --- GAME OVER SCREEN --- */
+#gameover-screen {
+  display: none;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.82);
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+#gameover-screen.visible {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+#gameover-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+#gameover-box h2 {
+  font-size: 1.8rem;
+  color: #FF4C4C;
+  letter-spacing: 0.15em;
+}
+
+#gameover-box p {
+  font-size: 1.1rem;
+  color: #aaa;
+}
+
+#gameover-box p span {
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+#gameover-restart {
+  margin-top: 8px;
+  padding: 10px 32px;
+  width: auto;
+}
+
+/* =====================
+   MOBILE CONTROLS
+   Hidden on desktop, shown on mobile
+===================== */
+#mobile-controls {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  padding: 0 16px;
+}
+
+#mobile-top-row {
+  display: flex;
+  gap: 10px;
+}
+
+#mobile-bottom-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.mob-btn {
+  flex: 1;
+  padding: 18px 0;
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: 2px solid #2a2a4a;
+  background: #1a1a2e;
+  color: #4CC8FF;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.1s;
+}
+
+.mob-btn:active {
+  background: #2a2a4a;
+}
+
+#mob-left, #mob-down, #mob-right {
+  flex: 0 0 80px;
+  font-size: 1.4rem;
+}
+
+/* =====================
+   MOBILE LAYOUT
+   Stack vertically on small screens
+===================== */
+@media (max-width: 700px) {
+  body {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    min-height: 100vh;
+    justify-content: flex-start;
+  }
+
+  #left-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-width: unset;
+    width: 100%;
+  }
+
+  #left-panel h1 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0;
+    font-size: 1.5rem;
+  }
+
+  .stat-box {
+    flex: 1 1 70px;
+    min-width: 70px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 1.1rem;
+  }
+
+  #buttons {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  #controls-hint {
+    display: none; /* hide keyboard hints on mobile */
+  }
+
+  #right-panel {
+    display: none; /* hide next piece panel on mobile to save space */
+  }
+
+  #game-canvas {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  #mobile-controls {
+    display: flex; /* show on mobile */
+  }
+}

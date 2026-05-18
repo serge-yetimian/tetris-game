@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- LEFT PANEL -->
+    <div id="left-panel">
+      <h1>TETRIS</h1>
+
+      <div class="stat-box">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">BEST</span>
+        <span class="stat-value" id="best">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">LEVEL</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">LINES</span>
+        <span class="stat-value" id="lines">0</span>
+      </div>
+
+      <div id="buttons">
+        <button id="start-btn">START</button>
+        <button id="pause-btn" disabled>PAUSE</button>
+      </div>
+
+      <div id="controls-hint">
+        <p><span class="key">← →</span> move</p>
+        <p><span class="key">↑</span> rotate</p>
+        <p><span class="key">↓</span> soft drop</p>
+        <p><span class="key">Space</span> hard drop</p>
+        <p><span class="key">P</span> pause</p>
+      </div>
+    </div>
+
+    <!-- GAME CANVAS -->
+    <div id="canvas-wrap">
+      <canvas id="game-canvas" width="300" height="600"></canvas>
+
+      <!-- GAME OVER SCREEN -->
+      <div id="gameover-screen">
+        <div id="gameover-box">
+          <h2>GAME OVER</h2>
+          <p>Score: <span id="final-score">0</span></p>
+          <p>Best: <span id="final-best">0</span></p>
+          <button id="gameover-restart">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div id="right-panel">
+      <div class="stat-box">
+        <span class="stat-label">NEXT</span>
+        <canvas id="next-canvas" width="120" height="120"></canvas>
+      </div>
+    </div>
+
+    <!-- MOBILE CONTROLS (shown only on small screens) -->
+    <div id="mobile-controls">
+      <div id="mobile-top-row">
+        <button class="mob-btn" id="mob-rotate">&#8635; ROTATE</button>
+        <button class="mob-btn" id="mob-drop">&#9660; DROP</button>
+      </div>
+      <div id="mobile-bottom-row">
+        <button class="mob-btn" id="mob-left">&#9664;</button>
+        <button class="mob-btn" id="mob-down">&#9660;</button>
+        <button class="mob-btn" id="mob-right">&#9654;</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
